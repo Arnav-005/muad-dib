@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: notification-router
+
+# Render injects a PORT env var at runtime; default to 8080 for local dev
+server:
+  port: ${PORT:8080}
+
+# Actuator: expose only health + basic info, not the full internals, by default
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

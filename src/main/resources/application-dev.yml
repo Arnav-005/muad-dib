@@ -1,0 +1,26 @@
+# Active locally via SPRING_PROFILES_ACTIVE=dev
+# All three DATABASE_* values below must be exported as real environment
+# variables before startup (see .env.example) — nothing secret lives in this file.
+
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    # No entities yet — once we add them, "update" lets Hibernate create/adjust
+    # tables automatically for local dev convenience. We'll switch this to
+    # "validate" once Flyway migrations own the schema instead.
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    com.notificationrouter: DEBUG
+    org.hibernate.SQL: DEBUG

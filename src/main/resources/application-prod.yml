@@ -1,0 +1,29 @@
+# Active on Render via SPRING_PROFILES_ACTIVE=prod
+# DATABASE_URL / DATABASE_USERNAME / DATABASE_PASSWORD are set in Render's
+# dashboard (Environment tab), never committed anywhere.
+
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 20000
+
+  jpa:
+    # Prod never auto-changes the schema. Flyway migrations (added later) are
+    # the only thing allowed to alter tables in production.
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+
+logging:
+  level:
+    com.notificationrouter: INFO
+
+management:
+  endpoint:
+    health:
+      show-details: never
