@@ -19,3 +19,8 @@ management:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+app:
+  embedding:
+    model-dir: ${EMBEDDING_MODEL_DIR:models/all-MiniLM-L6-v2}
+    pca-path: ${EMBEDDING_PCA_PATH:models/pca_model.json}
